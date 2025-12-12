@@ -1,50 +1,219 @@
-# Welcome to your Expo app 👋
+#  FinMate — мобильное приложение для учёта личных финансов
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+##  Общая информация о проекте
 
-## Get started
+**Название проекта:** FinMate
+**Тип приложения:** мобильное приложение (iOS / Android)
+**Среда разработки:** React Native + Expo
+**Навигация:** Expo Router
+**Язык разработки:** TypeScript
 
-1. Install dependencies
+Проект разработан в рамках учебного курса по мобильной разработке.
+Основная цель приложения — предоставить пользователю удобный инструмент для учёта личных доходов и расходов, а также их анализа.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+##  Команда проекта и распределение обязанностей
 
-   ```bash
-   npx expo start
-   ```
+###  Марина Главчева
 
-In the output, you'll find options to open the app in a
+**Роль:** архитектура, логика, работа с данными
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+**Вклад в проект:**
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+* проектирование общей архитектуры приложения
+* реализация принципов Feature-Sliced Design
+* разработка кастомного хука `useTransactions`
+* реализация логики CRUD-операций:
 
-## Get a fresh project
+  * добавление транзакций
+  * редактирование транзакций
+  * удаление транзакций
+* работа с локальным хранилищем (AsyncStorage)
+* реализация фильтрации:
 
-When you're ready, run:
+  * по типу операции (доход / расход)
+  * по дате
+  * по диапазону сумм
+* расчёт финансовых показателей:
 
-```bash
-npm run reset-project
-```
+  * текущий баланс
+  * общая сумма доходов
+  * общая сумма расходов
+  * средние значения
+* обеспечение корректного обновления данных при навигации между экранами
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+###  Ярослав Ревазов
 
-To learn more about developing your project with Expo, look at the following resources:
+**Роль:** пользовательский интерфейс, UX, экраны и навигация
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+**Вклад в проект:**
 
-## Join the community
+* разработка пользовательского интерфейса
+* реализация экранов приложения:
 
-Join our community of developers creating universal apps.
+  * главный экран со списком операций
+  * экран добавления операции
+  * экран редактирования операции
+  * экран статистики
+  * экран профиля
+* реализация навигации с использованием Expo Router
+* создание кастомных UI-компонентов:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+  * `TransactionCard`
+  * `FormInput`
+  * `PrimaryButton`
+* работа над визуальным стилем приложения:
+
+  * цветовая схема
+  * отступы
+  * адаптация под SafeArea
+* улучшение пользовательского опыта:
+
+  * FAB-кнопка добавления
+  * удобные фильтры
+  * читаемость интерфейса
+
+
+##  Соответствие требованиям курса
+
+### 1️ Полноценное мобильное приложение
+
+Приложение является полноценным мобильным приложением, которое запускается на устройствах **iOS и Android** с использованием платформы **Expo**.
+Все основные функции доступны без использования веб-интерфейса.
+
+<img width="590" height="1280" alt="image" src="https://github.com/user-attachments/assets/488b5357-42f4-41ca-83f8-9a2123b17ef3" />
+
+### 2️ Архитектура (Feature-Sliced Design)
+
+Код проекта структурирован по принципам Feature-Sliced Design:
+
+* логика работы с данными вынесена в `entities`
+* UI-компоненты вынесены в `shared/ui`
+* экраны разделены по маршрутам
+
+Это обеспечивает:
+
+* читаемость кода
+* удобство поддержки
+* возможность масштабирования
+
+---
+
+### 3️ Минимум 3 экрана
+
+В приложении реализовано более трёх экранов:
+
+* Главный экран (баланс + список операций)
+* Экран добавления операции
+* Экран редактирования операции
+* Экран статистики
+* Экран профиля
+
+📸 **Скриншоты:**
+
+* главный экран
+  <img width="590" height="1280" alt="image" src="https://github.com/user-attachments/assets/aeac2ac7-cbb0-49f7-86c2-8dc00d9d17e7" />
+
+* экран добавления операции
+  <img width="590" height="1280" alt="image" src="https://github.com/user-attachments/assets/39e89e53-fb38-4199-bd9f-32dd89d7cd52" />
+
+* экран статистики
+<img width="590" height="1280" alt="image" src="https://github.com/user-attachments/assets/6d5ab194-3b29-40cd-9ab2-6b81d5079b30" />
+
+
+### 4️ Навигация через Expo Router
+
+Навигация реализована с использованием **Expo Router**:
+
+* `Tabs` — основная навигация между экранами
+* `Stack` — переходы к деталям и редактированию
+
+Используются вложенные маршруты, что соответствует требованиям курса.
+
+<img width="1166" height="242" alt="image" src="https://github.com/user-attachments/assets/3afcaf42-d0c0-48ad-b3ea-4da08150bfca" />
+
+### 5️ Использование хуков
+
+В проекте используются стандартные хуки React:
+
+* `useState`
+* `useEffect`
+* `useMemo`
+* `useCallback`
+
+А также реализован **кастомный хук `useTransactions`**, который:
+
+* инкапсулирует работу с данными
+* содержит бизнес-логику приложения
+* предоставляет единый интерфейс для экранов
+<img width="365" height="72" alt="image" src="https://github.com/user-attachments/assets/97cac1b8-cb01-4cc1-b1e4-9d850bf15100" />
+<img width="520" height="86" alt="image" src="https://github.com/user-attachments/assets/1054bfc8-3a38-47d9-926a-ff5177f7786b" />
+<img width="653" height="85" alt="image" src="https://github.com/user-attachments/assets/c0b015ea-ef8d-489a-a9cf-f30e9137353e" />
+
+### 6️ Хранение данных
+
+Данные хранятся **локально** с использованием **AsyncStorage**:
+
+* операции сохраняются между перезапусками приложения
+* данные автоматически загружаются при запуске
+* не требуется внешний сервер или API
+
+### 7️ Форма с валидацией
+
+В проекте реализованы формы:
+
+* добавления операции
+* редактирования операции
+
+Валидация включает:
+
+* обязательность ввода суммы
+* проверку числового значения
+* обязательное поле «Категория»
+
+<img width="590" height="1280" alt="image" src="https://github.com/user-attachments/assets/9a654b4f-8994-480e-906c-d164de4afa47" />
+
+### 8️ Работа со списками
+
+Для отображения операций используется `FlatList`:
+
+* кастомный `renderItem`
+* оптимизированный рендер
+* пустое состояние
+* отключение вертикального индикатора прокрутки
+<img width="654" height="469" alt="image" src="https://github.com/user-attachments/assets/302090e3-65b0-4de3-b79a-2169b6118c55" />
+
+### 9️ Кастомные UI-компоненты
+
+В проекте реализованы собственные UI-компоненты:
+
+* `TransactionCard` — карточка финансовой операции
+* `FormInput` — переиспользуемое поле ввода
+* `PrimaryButton` — основная кнопка действий
+
+Каждый компонент используется в нескольких местах приложения.
+
+### 10 Красивый UI и адаптивность
+
+При разработке интерфейса учитывались:
+
+* адаптация под SafeArea
+* визуальная иерархия
+* читаемость текста
+* цветовая индикация доходов и расходов
+* удобство работы с фильтрами
+
+
+
+##  Заключение
+
+В ходе работы был разработан полноценный мобильный продукт, соответствующий всем требованиям курса.
+Проект демонстрирует навыки:
+
+* работы с React Native
+* архитектурного мышления
+* командной разработки
+* проектирования пользовательского интерфейса
