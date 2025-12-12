@@ -1,24 +1,46 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import React, { useEffect } from "react";
+import { Stack } from "expo-router";
+import { ActivityIndicator, View } from "react-native";
+import { AuthProvider, useAuth } from "../src/features/auth/AuthContext";
+import { initDB } from "../src/db/database";
+import { Redirect } from "expo-router";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+function RootInner() {
+  const { loading, isAuth } = useAuth();
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+  if (loading) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+
+  // ✅ главный фикс: если НЕ авторизован — всегда на логин
+  if (!isAuth) {
+    return <Redirect href="/(auth)/login" />;
+  }
+
+  // ✅ если авторизован — в табы
+  return <Redirect href="/(tabs)" />;
+}
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
+    initDB();
+  }, []);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    <AuthProvider>
+      <Stack screenOptions={{ headerShown: false }}>
+        {/* Группы роутов существуют как папки */}
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="transaction/[id]" options={{ title: "Детали операции" }} />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+
+      {/* редирект-логика отдельно */}
+      <RootInner />
+    </AuthProvider>
   );
 }
